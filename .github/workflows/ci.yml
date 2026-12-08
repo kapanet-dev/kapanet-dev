@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check README and whitespace
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          readme = Path('README.md')
+          text = readme.read_text(encoding='utf-8')
+          for required in ('**비공식 프로젝트입니다.**', '한국산업인력공단', '국토교통부', '한국감정평가사협회'):
+              assert required in text, f'missing disclaimer: {required}'
+          assert not re.search(r'(?i)\b[a-z]:[\\/]+users[\\/]|/(?:Users|home)/', text), 'local absolute path in README'
+          # Inline Markdown links and reference definitions, plus HTML href/src.
+          links = re.findall(r'!?\[[^\]]*\]\(\s*<?([^\s)>]+)>?(?:\s+[^)]*)?\)', text)
+          links += re.findall(r'(?m)^\s*\[[^\]]+\]:\s*<?([^\s>]+)', text)
+          links += re.findall(r'''(?i)\b(?:href|src)\s*=\s*["']([^"']+)["']''', text)
+          root = Path.cwd().resolve()
+          for link in links:
+              parts = urlsplit(link)
+              if parts.scheme or parts.netloc or not parts.path:
+                  continue
+              target = (readme.parent / unquote(parts.path)).resolve()
+              assert target.is_relative_to(root) and target.is_file(), f'broken relative link: {link}'
+          print('README disclaimer, paths, and relative links: OK')
+          PY
+          empty_tree=$(git hash-object -t tree /dev/null)
+          git diff --check "$empty_tree" HEAD
+          echo 'Repository whitespace: OK'
