@@ -7,6 +7,8 @@
 
 감정평가 공부와 실무를 돕는 열린 자료·도구 모음입니다. 공공 원문(법령·실무기준·기출·공공데이터)을 출처와 판본을 밝혀 정리합니다.
 
+**시작하기:** [kapanet-dev.github.io](https://kapanet-dev.github.io/)에서 역할(수험·실무·AI 도구 사용·개발)에 맞는 안내를 고르세요. 에이전트 작업 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에 있습니다.
+
 | 저장소 | 내용 |
 |---|---|
 | [kapa_skills](https://github.com/kapanet-dev/kapa_skills) · [사이트](https://kapanet-dev.github.io/kapa_skills/) | 감정평가 실무기준·관계법령 스킬과 실무 안내(거래사례 비교표, 시점수정 계산표 등) |
@@ -16,5 +18,3 @@
 | [kapa_exam](https://github.com/kapanet-dev/kapa_exam) | 감정평가사 1차·2차 기출 학습 자료 |
 
 공개 데이터셋(Hugging Face): [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) · [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) · [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats)
-
-허브: [kapanet-dev.github.io](https://kapanet-dev.github.io/) · [에이전트 작업 도구 안내](https://github.com/kapanet-dev/.github/blob/main/agent-tools/README.md)
