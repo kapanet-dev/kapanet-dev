@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# kapanet-dev
+# KAPANET-DEV
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
 >
@@ -8,6 +8,8 @@
 감정평가 공부와 실무를 돕는 열린 자료·도구 모음입니다. 공공 원문(법령·실무기준·기출·공공데이터)을 출처와 판본을 밝혀 정리합니다.
 
 **시작하기:** [kapanet-dev.github.io](https://kapanet-dev.github.io/)에서 역할(수험·실무·AI 도구 사용·개발)에 맞는 안내를 고르세요. 에이전트 작업 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에 있습니다.
+
+AI 도구 연결은 기본 로컬 MCP `kapa`를 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)대로 설치합니다. 서울 아파트 거래 조회 MCP `kapa-data`는 **선택**이며 `kapa`와 별도로 [kapa_runtime 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)에 따라 등록합니다. 없어도 `kapa`는 그대로 동작하고, 두 서버는 서로 호출하거나 자격증명을 공유하지 않습니다.
 
 | 저장소 | 내용 |
 |---|---|
