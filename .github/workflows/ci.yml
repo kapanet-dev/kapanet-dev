@@ -13,6 +13,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check formatting of all tracked Markdown
+        shell: bash
+        run: |
+          git ls-files -z -- '*.md' '*.markdown' > "$RUNNER_TEMP/markdown.paths"
+          test -s "$RUNNER_TEMP/markdown.paths"
+          xargs -0 -r npm exec --yes --ignore-scripts --package=prettier@3.6.2 -- prettier --check --no-config --no-editorconfig --ignore-path /dev/null --prose-wrap preserve -- < "$RUNNER_TEMP/markdown.paths"
       - name: Check README and whitespace
         shell: bash
         run: |
@@ -20,6 +26,17 @@ jobs:
           import re
           from pathlib import Path
           from urllib.parse import unquote, urlsplit
+
+          import subprocess
+          paths = subprocess.check_output(
+              ['git', 'ls-files', '-z', '--', '*.md', '*.markdown']
+          ).decode('utf-8').split('\0')
+          for name in filter(None, paths):
+              page = Path(name)
+              assert not page.is_symlink(), name
+              content = page.read_text(encoding='utf-8')
+              assert len(re.findall(r'^# [^\n]+', content, re.M)) == 1, name
+              assert not re.search(r'^(?:<<<<<<< |=======|>>>>>>> )', content, re.M), name
 
           readme = Path('README.md')
           text = readme.read_text(encoding='utf-8')
