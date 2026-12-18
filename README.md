@@ -11,7 +11,7 @@
 
 법령·실무기준은 [실무 안내](https://kapanet-dev.github.io/kapa_skills/)에서 확인하세요.
 
-AI 도구 연결은 기본 로컬 MCP `kapa`를 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)대로 설치합니다. 아파트 거래 조회 MCP `kapa-data`는 **선택**이며 `kapa`와 별도로 [kapa_runtime 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)에 따라 등록합니다. 없어도 `kapa`는 그대로 동작하고, 두 서버는 서로 호출하거나 자격증명을 공유하지 않습니다. 실거래 자료는 전국을 대상으로 서울부터 수집했습니다. 부산 등 조회 가능한 지역과 계약월은 `get_data_coverage`로 확인하세요.
+AI 도구 연결은 기본 로컬 MCP `kapa`를 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)대로 설치합니다. 아파트 거래 조회 MCP `kapa-data`는 **선택**이며 `kapa`와 별도로 [kapa_runtime 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)에 따라 등록합니다. 없어도 `kapa`는 그대로 동작하고, 두 서버는 서로 호출하거나 자격증명을 공유하지 않습니다. 실거래 자료는 전국을 대상으로 수집합니다. 현재 조회 가능한 지역과 계약월은 `get_data_coverage`로 확인하세요.
 
 [현행 구조와 저장소별 구현·제안 기능](https://github.com/kapanet-dev/.github/blob/main/docs/architecture.md)
 
