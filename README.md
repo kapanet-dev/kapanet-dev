@@ -19,3 +19,7 @@ AI 도구 연결은 기본 로컬 MCP `kapa`를 [kapa_mcp 안내](https://kapane
 저장소 바로가기 · [kapa_skills](https://github.com/kapanet-dev/kapa_skills) · [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp) · [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime) · [kapa_knowledge](https://github.com/kapanet-dev/kapa_knowledge) · [kapa_exam](https://github.com/kapanet-dev/kapa_exam)
 
 공개 데이터셋(Hugging Face): [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) · [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) · [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats)
+
+## English summary
+
+KAPANET-DEV provides open resources and tools for appraisal exam candidates and practitioners. Start at [the hub](https://kapanet.dev/). The local `kapa` MCP is the main AI tool. Apartment transaction lookup through `kapa-data` is optional and uses a separate local snapshot. Check available regions and contract months with `get_data_coverage`.
